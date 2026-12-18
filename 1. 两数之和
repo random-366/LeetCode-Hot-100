@@ -1,1 +1,41 @@
+version 1.0
+
+vector<int> twoSum(vector<int>& nums, int target) {
+    vector<int> res;
+    int p1=0,p2=1,sum=0;
+    for (;p1 < nums.size()&&p2<nums.size();p2++) {
+        sum = nums[p1] + nums[p2];
+        if (sum == target) {
+            res.push_back(p1);
+            res.push_back(p2);
+            return res;
+        }
+        if (p2 == nums.size()) {
+            p1++;
+            p2 = p1+1;
+        }
+    }
+    return res;
+}
+
+有一个问题要注意  ， 表达式的结果是，后面的那个  因此 要用&&
+
+version 2.0
+
+vector<int> twoSum(vector<int>& nums, int target) {
+    unordered_map<int, int> mp;
+    for (int i = 0; i < nums.size(); ++i) {
+        auto it = mp.find(target - nums[i]);
+        if (it != mp.end()) 
+            return { it->second, i };
+        mp[nums[i]] = i;
+    }
+    return {};
+}
+
+stl没学哈希表 这里 学习一下     本质就是之前我写的
+int a[],b[];
+a[b[i]]=i
+然后 find 是在哈希表中找到指定的值  返回的是一个迭代器   也就是一个pair   key-value  -》first-second
+若find没找到则返回end() 
 
